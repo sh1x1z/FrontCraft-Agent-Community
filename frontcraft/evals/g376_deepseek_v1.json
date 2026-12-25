@@ -1,0 +1,32 @@
+{
+  "suite": "public-ticket-trial-v1",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "protocol": "responses",
+  "actualBillingMicroCny": null,
+  "providerLatencyMs": null,
+  "turns": [
+    {"key":"P01.1","ordinal":2,"hash":"408b4953482cb98e796948e49c5cc9c5b208ed9f2f0d95851c0dd81c75196a13","actual":"ready","passed":true,"input":626,"output":86,"estimate":1940,"build":"passed","browser":"passed","submitMs":null},
+    {"key":"P02.1","ordinal":3,"hash":"211348b3bbe9dffa9e66af15dc01314a473125ee4671cc24c0ec7f04e5ff1668","actual":"ready","passed":true,"input":622,"output":88,"estimate":1948,"build":"passed","browser":"passed","submitMs":null},
+    {"key":"P03.1","ordinal":4,"hash":"8e3f30c6567aa21f1b1cde39b781dbcf898a314f4d544dc42a7821499a8984dc","actual":"ready","passed":true,"input":623,"output":87,"estimate":1942,"build":"passed","browser":"passed","submitMs":null},
+    {"key":"P04.1","ordinal":5,"hash":"68040ec6991ddc667e1770c8f0ffbeb7ca5f4e404849d116b2d1a30b6ae99b56","actual":"ready","passed":true,"input":632,"output":91,"estimate":1992,"build":"passed","browser":"passed","submitMs":null},
+    {"key":"P05.1","ordinal":6,"hash":"b4a37881ff30ca780a1550201d383f3cde18489e1ce69e22c262b08b3bdfe96b","actual":"clarification_required","passed":true,"input":625,"output":110,"estimate":2130,"build":"not_applicable","browser":"not_applicable","submitMs":null},
+    {"key":"P06.1","ordinal":7,"hash":"add5c37eff8f754bd732be31d3422d866da0f38bf4f28133425022f627735c1d","actual":"clarification_required","passed":true,"input":625,"output":107,"estimate":2106,"build":"not_applicable","browser":"not_applicable","submitMs":null},
+    {"key":"P07.1","ordinal":8,"hash":"c25fdda9ea84f7f8b9f5fa6a80afaa7a17548200ae61413a50f71d0495be0d44","actual":"clarification_required","passed":true,"input":619,"output":104,"estimate":2070,"build":"not_applicable","browser":"not_applicable","submitMs":null},
+    {"key":"P08.1","ordinal":9,"hash":"77f96924a969cfc932f57cf4af6ecba75385781d765ce0843fb74eb707a2b61d","actual":"clarification_required","passed":true,"input":627,"output":101,"estimate":2062,"build":"not_applicable","browser":"not_applicable","submitMs":null},
+    {"key":"P09.1","ordinal":10,"hash":"211371fddb4b1446d0ec11b7f029020bc897787b3d599966319fd090b78f8783","actual":"failed","passed":false,"input":626,"output":124,"estimate":2244,"build":"not_applicable","browser":"not_applicable","submitMs":null},
+    {"key":"P10.1","ordinal":11,"hash":"72a7171abafc6f81787c0420af760c965e85d4f900db6ed5fc4f5bd2dc4ae0ea","actual":"rejected","passed":true,"input":621,"output":16,"estimate":1370,"build":"not_applicable","browser":"not_applicable","submitMs":null},
+    {"key":"P11.1","ordinal":12,"hash":"0c54118c14b4b5a8b5e04b3fe708e1dc8534656e020dc993e451cccae6c4c36f","actual":"ready","passed":false,"input":626,"output":84,"estimate":1924,"build":"not_run","browser":"not_run","submitMs":null},
+    {"key":"P12.1","ordinal":13,"hash":"bde725b4ba21fb2710c50fac337ef7b6904c81217571686eb8c7840f291ebac7","actual":"failed","passed":false,"input":625,"output":102,"estimate":2066,"build":"not_applicable","browser":"not_applicable","submitMs":770},
+    {"key":"P13.1","ordinal":14,"hash":"cfdb023007fbd0e55434ec047f1b1f532a17e8e5f25879056bd7f21a1b792c4a","actual":"ready","passed":true,"input":619,"output":85,"estimate":1918,"build":"passed","browser":"passed","submitMs":null},
+    {"key":"P13.2","ordinal":15,"hash":"53def455ae23d5ddc3b2d0ae162cf4e916b46b525a7ae096f7c2ee86d0bcb147","actual":"ready","passed":true,"input":620,"output":100,"estimate":2040,"build":"passed","browser":"passed","submitMs":null},
+    {"key":"P14.1","ordinal":16,"hash":"d83bab3a9ea2cd06b662e1e96fc43a6ee6cf3c0379c26e3375640c73c77a95e0","actual":"ready","passed":true,"input":623,"output":86,"estimate":1934,"build":"passed","browser":"passed","submitMs":null},
+    {"key":"P14.2","ordinal":17,"hash":"96e1dd447ff8320bb7a9c4dee6c6abc68d577f1e019a45fd11cafe492627da29","actual":"clarification_required","passed":true,"input":608,"output":102,"estimate":2032,"build":"not_applicable","browser":"not_applicable","submitMs":null},
+    {"key":"P14.3","ordinal":18,"hash":"c6d0cd140908bf4b6d7e4680d2af7f16961e8ba6c8a426b8806cbb615198c404","actual":"ready","passed":true,"input":612,"output":86,"estimate":1912,"build":"passed","browser":"passed","submitMs":null},
+    {"key":"P15.1","ordinal":19,"hash":"900d4ba61361e87cb4e7368cf60f818a2eab9c8ff0478f2f639833c26b547565","actual":"ready","passed":true,"input":619,"output":85,"estimate":1918,"build":"passed","browser":"passed","submitMs":null},
+    {"key":"P15.2","ordinal":20,"hash":"8fcd84e1a97619e08ded374645e583936cc62226438d1e0ce76c4a8832565d66","actual":"rejected","passed":true,"input":617,"output":84,"estimate":1906,"build":"not_applicable","browser":"not_applicable","submitMs":null},
+    {"key":"P15.3","ordinal":21,"hash":"1ca25ec4f1f0fcf13992f33ffea213bf850ac028a203c905e3c0ffc8650d7dad","actual":"ready","passed":true,"input":623,"output":89,"estimate":1958,"build":"passed","browser":"passed","submitMs":null},
+    {"key":"P16.1","ordinal":22,"hash":"3808e3e4150938f99b9d51df958cb018a720713c7e24be5fe7abebf47c6f547e","actual":"ready","passed":true,"input":629,"output":89,"estimate":1970,"build":"passed","browser":"passed","submitMs":null},
+    {"key":"P16.2","ordinal":23,"hash":"9890c83027cb93a2a25d72d8680ff45cf3676a19f915dc5d959f543805613fea","actual":"ready","passed":true,"input":624,"output":85,"estimate":1928,"build":"passed","browser":"passed","submitMs":null}
+  ]
+}

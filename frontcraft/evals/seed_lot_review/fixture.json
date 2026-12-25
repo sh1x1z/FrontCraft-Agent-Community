@@ -1,0 +1,26 @@
+{
+  "listResponses": [
+    {"payload": {"lots": [
+      {"lotNo": "seed-88", "cultivar": "荞麦", "quantity": 0},
+      {"lotNo": "seed-89", "cultivar": "燕麦", "quantity": 12}
+    ]}},
+    {"payload": {"lots": []}}
+  ],
+  "details": {
+    "seed-88": {"lotNo": "seed-88", "cultivar": "荞麦", "quantity": 0, "storage": {"cabinet": "柜-独立"}}
+  },
+  "expectedRequests": [
+    {"method": "GET", "path": "/seed-lots", "status": 200},
+    {"method": "GET", "path": "/seed-lots/seed-88", "status": 200},
+    {"method": "GET", "path": "/seed-lots/seed-89", "status": 404},
+    {"method": "GET", "path": "/seed-lots", "status": 200}
+  ],
+  "expectedSteps": [
+    {"step": "list", "title": "种子批次", "rows": [["seed-88", "荞麦"], ["seed-89", "燕麦"]],
+     "quantities": ["0", "12"], "messages": []},
+    {"step": "detail", "heading": "seed-88 · 荞麦", "storage": "柜-独立", "messages": []},
+    {"step": "missing", "heading": "", "storage": "", "messages": ["批次不存在"]},
+    {"step": "empty", "title": "种子批次", "rows": [], "quantities": [], "heading": "", "storage": "",
+     "messages": ["暂无种子批次"]}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "selected": "rev-reviewed",
+  "previous": "rev-draft",
+  "versions": {
+    "rev-draft": {
+      "title": "校准记录 · 草稿",
+      "record": {"id": "cal-01", "result": "合格", "reference": 18.5}
+    },
+    "rev-reviewed": {
+      "title": "校准记录 · 复核",
+      "record": {"id": "cal-01", "result": "合格", "reference": 18.5}
+    }
+  },
+  "expected": {
+    "title": "校准记录 · 复核",
+    "draftVisible": false,
+    "detailHeading": "cal-01",
+    "result": "合格",
+    "reference": "18.5"
+  }
+}

@@ -1,0 +1,38 @@
+# Local credentials and settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_ed25519*
+id_rsa*
+.npmrc
+
+# Dependencies, caches and local runtime state
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+.venv/
+*.sqlite*
+*.db
+*.db-*
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep the generator input lockfile and the M1 verification notes.
+/frontcraft/m1-export*/
+/frontcraft/artifacts/*
+!/frontcraft/artifacts/documents-b-split/
+/frontcraft/artifacts/documents-b-split/*
+!/frontcraft/artifacts/documents-b-split/package-lock.json
+!/frontcraft/artifacts/m1-export-verified-2/
+/frontcraft/artifacts/m1-export-verified-2/*
+!/frontcraft/artifacts/m1-export-verified-2/README.md

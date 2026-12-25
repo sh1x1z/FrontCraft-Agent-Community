@@ -1,0 +1,20 @@
+{
+  "source": "local-synthetic",
+  "key": "P13.2",
+  "baseSha256": "5ce8ae02dc08adc3031918d3f8cff3e092f3a1c5cb8a8b5dda2da332e0739b64",
+  "requestSha256": "53def455ae23d5ddc3b2d0ae162cf4e916b46b525a7ae096f7c2ee86d0bcb147",
+  "reply": {
+    "status": "completed",
+    "usage": {
+      "input_tokens": 32,
+      "output_tokens": 15
+    },
+    "output": [
+      {
+        "type": "function_call",
+        "name": "decide_ticket_page_spec",
+        "arguments": "{\"decision\":\"generate\",\"question\":null,\"page\":{\"title\":null,\"description\":null,\"reasonLabel\":\"值守笔记\"}}"
+      }
+    ]
+  }
+}

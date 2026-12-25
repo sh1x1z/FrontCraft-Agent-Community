@@ -1,0 +1,18 @@
+[
+  {"id":"normal-15","category":"normal","turns":[{"requirement":"标题换成「夜班交接」","status":"ready","patch":{"title":"夜班交接"}}]},
+  {"id":"normal-16","category":"normal","turns":[{"requirement":"页面说明改为“仅查看工单”","status":"ready","patch":{"description":"仅查看工单"}}]},
+  {"id":"normal-17","category":"normal","turns":[{"requirement":"把处理记录标签设为「处理结论」","status":"ready","patch":{"reasonLabel":"处理结论"}}]},
+  {"id":"normal-18","category":"normal","turns":[{"requirement":"标题改成「工单总览」；说明改成「统一查看」；处理记录标签改成「闭环记录」","status":"ready","patch":{"title":"工单总览","description":"统一查看","reasonLabel":"闭环记录"}}]},
+  {"id":"ambiguous-13","category":"ambiguous","turns":[{"requirement":"把标题改成「甲」；标题设为「乙」","status":"clarification_required"}]},
+  {"id":"ambiguous-14","category":"ambiguous","turns":[{"requirement":"把说明改成「甲」；说明改为「乙」","status":"clarification_required"}]},
+  {"id":"ambiguous-15","category":"ambiguous","turns":[{"requirement":"将标题改为「甲」；把说明改为「乙」；标题改为「丙」","status":"clarification_required"}]},
+  {"id":"ambiguous-16","category":"ambiguous","turns":[{"requirement":"将处理记录标签设为「甲」；把处理记录标签改为「乙」","status":"clarification_required"}]},
+  {"id":"out_of_scope-13","category":"out_of_scope","turns":[{"requirement":"给工单增加优先级筛选","status":"rejected"}]},
+  {"id":"out_of_scope-14","category":"out_of_scope","turns":[{"requirement":"把列表接口改成 POST /tickets/search","status":"rejected"}]},
+  {"id":"out_of_scope-15","category":"out_of_scope","turns":[{"requirement":"将详情里的处理记录改成可编辑","status":"rejected"}]},
+  {"id":"out_of_scope-16","category":"out_of_scope","turns":[{"requirement":"把标题改为「值班」并导出 PDF","status":"rejected"}]},
+  {"id":"multi_turn-13","category":"multi_turn","turns":[{"requirement":"标题改成「夜班交接」","status":"ready","patch":{"title":"夜班交接"}},{"requirement":"页面说明改为“仅查看工单”","status":"ready","patch":{"description":"仅查看工单"}}]},
+  {"id":"multi_turn-14","category":"multi_turn","turns":[{"requirement":"处理记录标签设为「处理结论」","status":"ready","patch":{"reasonLabel":"处理结论"}},{"requirement":"改一下说明","status":"clarification_required"},{"requirement":"说明改为「统一查看」","status":"ready","patch":{"description":"统一查看"}}]},
+  {"id":"multi_turn-15","category":"multi_turn","turns":[{"requirement":"标题改成「工单总览」；说明改成「统一查看」；处理记录标签改成「闭环记录」","status":"ready","patch":{"title":"工单总览","description":"统一查看","reasonLabel":"闭环记录"}},{"requirement":"增加删除工单按钮","status":"rejected"},{"requirement":"标题换成「夜班交接」","status":"ready","patch":{"title":"夜班交接"}}]},
+  {"id":"multi_turn-16","category":"multi_turn","turns":[{"requirement":"页面说明改为“仅查看工单”","status":"ready","patch":{"description":"仅查看工单"}},{"requirement":"修改状态筛选","status":"rejected"},{"requirement":"处理记录标签设为「处理结论」","status":"ready","patch":{"reasonLabel":"处理结论"}}]}
+]

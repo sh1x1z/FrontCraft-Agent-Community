@@ -1,0 +1,218 @@
+[
+  {
+    "id": "missing-status-labels",
+    "requirement": "契约有状态说明，但未提供人工状态标签；提示补齐后接受重试。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["返回 422 和 #/mapping/status_labels；补齐标签后返回 201，保留人工标签。"]
+  },
+  {
+    "id": "undocumented-status",
+    "requirement": "契约有状态枚举但没有状态说明；保留人工标签，不推测。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["保留枚举和标签，只移除说明；仍可导入、选择 B，标签与有说明时及人工映射一致。"]
+  },
+  {
+    "id": "missing-status-enum",
+    "requirement": "状态类型明确但没有枚举；需要人工状态选项。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["未给选项时返回 422 和 #/mapping/status_options；补齐后可选择 B，使用人工指定的原类型值和标签。"]
+  },
+  {
+    "id": "combined-document-query",
+    "requirement": "本地样例 API 支持名称与状态组合查询，并正确返回尾页。",
+    "inputs": ["generator/samples.py", "runner/sample_api.py", "tests/test_sample_api.py"],
+    "checks": ["查询名称含接入且状态为 FAILED 时返回指定两条记录；不带筛选的第 2、3 页分别返回 10、3 条。"]
+  },
+  {
+    "id": "document-detail-lookup",
+    "requirement": "本地样例 API 按文档 ID 返回详情，并明确报告不存在的记录。",
+    "inputs": ["generator/samples.py", "runner/sample_api.py", "tests/test_sample_api.py"],
+    "checks": ["已知 ID 返回 200 和完整对应记录；未知 ID 返回 404 和 Document not found。"]
+  },
+  {
+    "id": "latest-build-export-gate",
+    "requirement": "只有当前 B 版本的最新构建报告通过时才允许导出。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["无通过报告时拒绝；固定匹配的通过报告允许导出并校验 ZIP 内容；最新报告失败后再次拒绝。构建报告采用夹具。"]
+  },
+  {
+    "id": "filtered-page-past-end",
+    "requirement": "筛选后超过末页时，用空列表表示该页没有数据，不丢失筛选总数。",
+    "inputs": ["generator/samples.py", "runner/sample_api.py", "tests/test_sample_api.py"],
+    "checks": ["名称含接入且为 FAILED，每页 1 条；第 2 页返回 doc-001，第 3 页返回 200、零条且总数仍为 2。"]
+  },
+  {
+    "id": "duplicate-status-filter",
+    "requirement": "拒绝歧义的重复状态参数；同一端点仍可接受修正后的条件。",
+    "inputs": ["generator/samples.py", "runner/sample_api.py", "tests/test_sample_api.py"],
+    "checks": ["同一请求同时传入 status=FAILED 和 status=READY 返回 400；仅传 FAILED 时返回 200，结果只含 FAILED。"]
+  },
+  {
+    "id": "nullable-failure-detail",
+    "requirement": "失败记录可能没有失败原因，详情应保留合成样例的显式空值。",
+    "inputs": ["examples/documents/documents.openapi.json", "generator/samples.py", "runner/sample_api.py", "tests/test_sample_api.py"],
+    "checks": ["列表找到唯一的 doc-022，状态为 FAILED 且 errorMessage 为 JSON null；详情返回 200，数据与列表记录一致。"]
+  },
+  {
+    "id": "project-scoped-request-key",
+    "requirement": "同一请求键可被不同项目使用；各项目重试只能读回本项目的原任务。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["两项目同键创建不同任务；一个选 B 完成、另一个待决策；重试分别得到原快照，事件序号不增长。"]
+  },
+  {
+    "id": "reconnect-stale-event-header",
+    "requirement": "SSE 重连时，较旧的 Last-Event-ID 不得覆盖更新的 after 查询游标。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["B 完成后用相差一条事件的游标重连，仅返回 after 之后的 run.completed，不重复投递已读事件。"]
+  },
+  {
+    "id": "restored-revision-export-gate",
+    "requirement": "回退版本虽然源码相同，但不能继承原版本的构建通过记录。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["原 B 通过报告可导出；编辑后回退得到相同源码哈希和新版本 ID；无本版本报告时返回 409，录入新通过报告后可重新导出。构建报告使用夹具。"]
+  },
+  {
+    "id": "ticket-records-object",
+    "requirement": "记录映射必须选择承载工单的数组，而不是数组外层对象。",
+    "inputs": ["examples/tickets/tickets.openapi.json", "examples/tickets/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["将 records_path 指到 data 对象时返回 422 和 #/mapping/records_path；修正后 B 使用 data.records。"]
+  },
+  {
+    "id": "ticket-total-array",
+    "requirement": "总数映射须指向整数字段，不可复用记录数组。",
+    "inputs": ["examples/tickets/tickets.openapi.json", "examples/tickets/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["将 total_path 指到 data.records 时返回 422 和 #/mapping/total_path；修正后 B 使用 totalCount。"]
+  },
+  {
+    "id": "ticket-pagination-string",
+    "requirement": "工单分页的每页大小须是整数参数。",
+    "inputs": ["examples/tickets/tickets.openapi.json", "examples/tickets/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["仅将 pageSize 改为 string，返回 422 和 #/mapping/pagination/size；改回整数后，B 保留原参数名及其来源。"]
+  },
+  {
+    "id": "ticket-detail-missing-binding",
+    "requirement": "显式映射的处理记录需要在列表和详情都存在。",
+    "inputs": ["examples/tickets/tickets.openapi.json", "examples/tickets/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["只移除详情中的 resolution，返回 422 和 #/mapping/fields/errorMessage；详情恢复后，B 保留 resolution 绑定。"]
+  },
+  {
+    "id": "ticket-optional-reason-omitted",
+    "requirement": "不映射可选原因字段时，不要推断契约中的同名字段。",
+    "inputs": ["examples/tickets/tickets.openapi.json", "examples/tickets/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["删除 resolution 与人工原因映射，仍保留契约中未映射的 errorMessage；B 不添加该绑定或来源，保留工单无记录提示。"]
+  },
+  {
+    "id": "ticket-nested-subject-source",
+    "requirement": "显式绑定工单的嵌套主题，保留字段来源及独立查询参数。",
+    "inputs": ["examples/tickets/tickets.openapi.json", "examples/tickets/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["将字段改为 metadata.subject 后，B 保留该绑定和精确 schema 来源，筛选参数仍为 subject。"]
+  },
+  {
+    "id": "ticket-select-without-enum",
+    "requirement": "无枚举的主题不能凭空生成下拉选项。",
+    "inputs": ["examples/tickets/tickets.openapi.json", "examples/tickets/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["将主题控件改为 select，返回 422 和 #/mapping/filters/0/field；恢复 text 后，主题无选项，状态枚举仍保留。"]
+  },
+  {
+    "id": "ticket-vendor-json-response",
+    "requirement": "接口只声明自定义 +json 成功媒体类型时，可按其 schema 生成 B。",
+    "inputs": ["examples/tickets/tickets.openapi.json", "examples/tickets/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["用 application/vnd.frontcraft.ticket+json 替换列表 application/json，导入返回 201、来源精确指向媒体类型，B 仍使用工单列表及 data.records。"]
+  },
+  {
+    "id": "stale-decision-retry",
+    "requirement": "拒绝过期决策版本，但不消耗当前决策。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["较旧的版本返回 409，任务快照保持不变；用正确版本选择 B 后仅增加两条正常事件。"]
+  },
+  {
+    "id": "concurrent-run-retry",
+    "requirement": "两个客户端并发为同一项目提交相同新请求键，只创建一个任务。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["两次请求返回 201 和相同的新任务快照；该任务的事件流只含连续的 1、2、3 三条事件。"]
+  },
+  {
+    "id": "cancelled-run-new-key",
+    "requirement": "取消后不重启旧请求；显式使用新请求键可启动替代任务。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["旧键重试仍返回取消快照；新键创建独立任务，可选 B 完成，旧快照保持不变。"]
+  },
+  {
+    "id": "active-run-export-switch",
+    "requirement": "同项目启动新任务不立即撤销前一任务的导出，选中新版本后才撤销。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["旧 B 有通过报告、且新任务仍待决策时可导出；新任务选 B 后旧导出返回 409，旧报告仍可读取。使用构建报告夹具。"]
+  },
+  {
+    "id": "export-bytes-after-restart",
+    "requirement": "重启 API 后，已构建版本仍可导出相同的 ZIP 字节。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["重启前后下载均为 200 和 application/zip，两份字节相同；原构建报告仍是唯一记录。使用构建报告夹具。"]
+  },
+  {
+    "id": "document-page-size-limit",
+    "requirement": "样例列表支持约定的最大每页大小，并明确拒绝更大请求。",
+    "inputs": ["generator/samples.py", "runner/sample_api.py", "tests/test_sample_api.py"],
+    "checks": ["size=100 成功并返回 23 条记录；size=101 返回 400，不静默截断。"]
+  },
+  {
+    "id": "document-name-case-insensitive",
+    "requirement": "按不区分大小写的名称查询，但保留样例原始名称。",
+    "inputs": ["generator/samples.py", "runner/sample_api.py", "tests/test_sample_api.py"],
+    "checks": ["查询接入规范.PDF 返回 doc-017 和 doc-001；返回名称保留小写 .pdf。"]
+  },
+  {
+    "id": "ticket-operation-parameter-ref",
+    "requirement": "工单列表可在 GET 操作的参数列表引用本地公共分页参数。",
+    "inputs": ["examples/tickets/tickets.openapi.json", "examples/tickets/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["通过 components.parameters 引用 pageSize 后仍解析为整数查询参数；B 保留参数名并记录该引用的操作级使用位置。"]
+  },
+  {
+    "id": "ticket-alternate-success-response",
+    "requirement": "工单列表的 200 只有文本时，使用另一个含 JSON schema 的成功响应。",
+    "inputs": ["examples/tickets/tickets.openapi.json", "examples/tickets/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["用 text/plain 替换 200 并保留 202 JSON；导入成功，来源指向 202 JSON，B 仍绑定 totalCount。"]
+  },
+  {
+    "id": "ticket-detail-placeholder-retry",
+    "requirement": "详情路径占位符不受支持时，给出未决映射位置。",
+    "inputs": ["examples/tickets/tickets.openapi.json", "examples/tickets/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["使用 {ticketKey} 返回 422 和 #/mapping/detail_operation；改回 {id} 后 B 保留 ticketKey 字段绑定。"]
+  },
+  {
+    "id": "concurrent-revision-edit",
+    "requirement": "同一基线的并发局部编辑不能生成两个子版本。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["两个客户端分别收到 201 和 409；选中版本只变更一次，SSE 只新增一条 revision.edited。"]
+  },
+  {
+    "id": "cancel-waiting-run-isolation",
+    "requirement": "取消次要的待决任务不应清空同项目另一任务的已选版本。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["取消新待决任务后旧 B 快照不变，仍可基于旧 B 创建编辑版本，取消快照不变。"]
+  },
+  {
+    "id": "inactive-run-edit-gate",
+    "requirement": "任务被另一当前任务取代后，使用其本地最新版本也不能继续编辑。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["同项目新任务选 B 后，对旧任务提交其最新版本返回 409，两个任务的快照均保持不变。"]
+  },
+  {
+    "id": "revision-events-replay",
+    "requirement": "从选择 B 之后回放能还原编辑与回退的版本关系和效果。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["SSE 仅返回两条连续事件，依次为 revision.edited 与 revision.restored；每条的父子版本 ID 与强调标记正确。"]
+  },
+  {
+    "id": "edited-revision-zip",
+    "requirement": "当前编辑版本通过构建门禁后，下载内容应包含此次修改。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": ["用固定构建报告分别导出原 B 和编辑版；新 ZIP 的 App.vue 出现强调样式，样例数据和依赖锁文件不变。"]
+  },
+  {
+    "id": "document-timestamp-tie-pages",
+    "requirement": "样例列表中同时间戳的失败记录跨页时，保留可重复的相对顺序。",
+    "inputs": ["generator/samples.py", "runner/sample_api.py", "tests/test_sample_api.py"],
+    "checks": ["FAILED 每页 2 条；第一页 doc-016 和第二页 doc-018 有相同时间戳，两页记录顺序明确且重查一致。"]
+  }
+]

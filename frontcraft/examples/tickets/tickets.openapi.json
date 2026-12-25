@@ -1,0 +1,26 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Synthetic Ticket API", "version": "1.0.0"},
+  "paths": {
+    "/api/tickets": {
+      "get": {
+        "operationId": "listTickets",
+        "parameters": [
+          {"name": "subject", "in": "query", "schema": {"type": "string"}},
+          {"name": "state", "in": "query", "schema": {"type": "string", "enum": ["OPEN", "CLOSED"]}},
+          {"name": "pageIndex", "in": "query", "schema": {"type": "integer"}},
+          {"name": "pageSize", "in": "query", "schema": {"type": "integer"}}
+        ],
+        "responses": {"200": {"description": "Ticket page", "content": {"application/json": {"schema": {"type": "object", "required": ["data", "totalCount"], "properties": {"data": {"type": "object", "required": ["records"], "properties": {"records": {"type": "array", "items": {"$ref": "#/components/schemas/Ticket"}}}}, "totalCount": {"type": "integer"}}}}}}}
+      }
+    },
+    "/api/tickets/{id}": {
+      "get": {
+        "operationId": "getTicket",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "Ticket", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Ticket"}}}}}
+      }
+    }
+  },
+  "components": {"schemas": {"Ticket": {"type": "object", "required": ["ticketKey", "subject", "state", "changedAt"], "properties": {"ticketKey": {"type": "string"}, "subject": {"type": "string"}, "state": {"type": "string", "enum": ["OPEN", "CLOSED"]}, "changedAt": {"type": "string", "format": "date-time"}, "resolution": {"type": "string"}, "errorMessage": {"type": "string", "nullable": true}}}}}
+}

@@ -1,0 +1,26 @@
+{
+  "items": [
+    { "id": "rec-01", "name": "入口标志", "status": "PENDING_REVIEW", "note": "标志清晰" },
+    { "id": "rec-02", "name": "大厅照明", "status": "PENDING_REVIEW", "note": "照明正常" },
+    { "id": "rec-03", "name": "东侧通道", "status": "PENDING_REVIEW", "note": "甲段\n乙段\nZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ" },
+    { "id": "rec-04", "name": "设备柜", "status": "PENDING_REVIEW", "note": "标签完好" },
+    { "id": "rec-05", "name": "导向牌", "status": "PENDING_REVIEW", "note": "方向无误" },
+    { "id": "rec-06", "name": "西侧通道", "status": "COMPLETED", "note": "复核完毕" }
+  ],
+  "expectedState": {
+    "status": "PENDING_REVIEW",
+    "statusLabel": "待复核",
+    "page": 2,
+    "total": 5,
+    "rows": ["rec-03 · 东侧通道", "rec-04 · 设备柜"],
+    "selected": "rec-03",
+    "pressed": ["rec-03 · 东侧通道"],
+    "alerts": []
+  },
+  "expectedRequests": [
+    { "method": "GET", "path": "/inspections?page=1&limit=2", "status": 200 },
+    { "method": "GET", "path": "/inspections?page=1&limit=2&status=PENDING_REVIEW", "status": 200 },
+    { "method": "GET", "path": "/inspections?page=2&limit=2&status=PENDING_REVIEW", "status": 200 },
+    { "method": "GET", "path": "/inspections/rec-03", "status": 200 }
+  ]
+}

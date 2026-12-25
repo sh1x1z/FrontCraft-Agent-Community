@@ -1,0 +1,20 @@
+{
+  "responses": {
+    "sample-01": [{"status":200,"body":{"id":"sample-01","note":"独立标记"}}],
+    "sample-02": [{"status":503,"body":{"code":"TEMPORARY"}},{"status":200,"body":{"id":"sample-02","note":null}}],
+    "sample-03": [{"status":410,"body":{"code":"WITHDRAWN"}}]
+  },
+  "expectedSteps": [
+    {"step":"detail","heading":"sample-01 · 苔藓","message":"","note":"独立标记","retry":false},
+    {"step":"loading","heading":"sample-02 · 树皮","message":"加载中","note":"","retry":false},
+    {"step":"temporary","heading":"sample-02 · 树皮","message":"临时故障","note":"","retry":true},
+    {"step":"recovered","heading":"sample-02 · 树皮","message":"","note":"未填写","retry":false},
+    {"step":"withdrawn","heading":"sample-03 · 砂粒","message":"已撤回","note":"","retry":false}
+  ],
+  "expectedRequests": [
+    {"method":"GET","path":"/specimens/sample-01","status":200},
+    {"method":"GET","path":"/specimens/sample-02","status":503},
+    {"method":"GET","path":"/specimens/sample-02","status":200},
+    {"method":"GET","path":"/specimens/sample-03","status":410}
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  {"ticketKey": "TCK-104", "subject": "无法重置登录密码", "state": "OPEN", "changedAt": "2026-12-17T09:15:00Z", "resolution": "已发送密码重置链接"},
+  {"ticketKey": "TCK-105", "subject": "账单地址需要更新", "state": "CLOSED", "changedAt": "2026-12-16T16:40:00Z", "resolution": "地址已更新"},
+  {"ticketKey": "TCK-106", "subject": "登录页面持续报错", "state": "OPEN", "changedAt": "2026-12-16T11:05:00Z", "resolution": "等待技术支持复查"}
+]

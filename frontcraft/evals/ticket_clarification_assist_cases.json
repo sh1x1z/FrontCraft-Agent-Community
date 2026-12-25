@@ -1,0 +1,59 @@
+[
+  {
+    "id": "A01",
+    "reference": "P14.3",
+    "opening": "修改处理记录标签",
+    "field": "reasonLabel",
+    "value": "后续行动",
+    "action": "fill",
+    "draft": "处理记录标签改为「后续行动」",
+    "candidateFields": [
+      "reasonLabel"
+    ]
+  },
+  {
+    "id": "A02",
+    "opening": "改一下标题",
+    "field": "title",
+    "value": "取消后的旧标题",
+    "action": "cancel",
+    "candidateFields": [
+      "title"
+    ]
+  },
+  {
+    "id": "A03",
+    "opening": "修改标题",
+    "field": "title",
+    "value": "重填前的旧标题",
+    "action": "retype",
+    "retyped": "页面说明改为「重新输入」",
+    "candidateFields": [
+      "title"
+    ]
+  },
+  {
+    "id": "A04",
+    "opening": "修改页面说明",
+    "field": "description",
+    "value": "任务切换前的草稿",
+    "action": "switch_task",
+    "candidateFields": [
+      "description"
+    ],
+    "reference": "task-switch"
+  },
+  {
+    "id": "A05",
+    "reference": "dual-field-ambiguity",
+    "opening": "页面说明和标题，有一个要改成「接班」，还没定。",
+    "candidateFields": [
+      "description",
+      "title"
+    ],
+    "field": "title",
+    "value": "接班",
+    "action": "fill",
+    "draft": "标题改为「接班」"
+  }
+]

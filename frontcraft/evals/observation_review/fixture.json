@@ -1,0 +1,14 @@
+{
+  "response": {
+    "requests": [
+      {"id": "obs-41", "target": "NGC 7000", "phase": "r"},
+      {"id": "obs-42", "target": "M81", "phase": "R"},
+      {"id": "obs-43", "target": "M82", "phase": "S"}
+    ]
+  },
+  "expectedRows": [
+    ["obs-41", "NGC 7000", "未定义（r）"],
+    ["obs-42", "M81", "待排期"],
+    ["obs-43", "M82", "已归档"]
+  ]
+}

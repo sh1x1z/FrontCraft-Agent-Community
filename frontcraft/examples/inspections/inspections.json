@@ -1,0 +1,7 @@
+[
+  {"inspectionNo":"INSP-041","assetName":"北区冷却泵 A","inspectionState":"NEEDS_REVIEW","lastCheckedAt":"2026-06-18T09:30:00+08:00","finding":"压力读数波动，需要复测。"},
+  {"inspectionNo":"INSP-042","assetName":"三号配电柜","inspectionState":"COMPLETED","lastCheckedAt":"2026-06-18T10:15:00+08:00","finding":"接线端子无异常。"},
+  {"inspectionNo":"INSP-043","assetName":"南区通风机 B","inspectionState":"SCHEDULED","lastCheckedAt":"2026-06-17T16:20:00+08:00","finding":"下次巡检计划：检查轴承振动。"},
+  {"inspectionNo":"INSP-044","assetName":"二号消防泵","inspectionState":"COMPLETED","lastCheckedAt":"2026-06-17T15:10:00+08:00","finding":"启动响应正常。"},
+  {"inspectionNo":"INSP-045","assetName":"东区循环水箱","inspectionState":"SCHEDULED","lastCheckedAt":"2026-06-16T14:45:00+08:00","finding":"待检查液位告警。"}
+]

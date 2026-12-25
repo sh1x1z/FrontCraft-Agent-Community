@@ -1,0 +1,59 @@
+[
+  {
+    "id": "basic-documents",
+    "requirement": "做一个知识库文档管理页，支持名称和状态筛选、分页与详情。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "generator/samples.py", "tests/documents_browser.cjs"],
+    "checks": [
+      "输入名称片段“接入”时列表只显示名称匹配的文档。",
+      "清除名称筛选后查 FAILED：请求参数为 status=FAILED，返回总数 12，第一页 10 条、第二页 2 条。",
+      "打开一条记录，详情请求的 ID 与选中行及显示的详情 ID 一致。"
+    ]
+  },
+  {
+    "id": "ambiguous-status",
+    "requirement": "用缺少状态说明的契约生成文档列表；不要推测未知状态的含义。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "tests/test_http_api.py"],
+    "checks": [
+      "只移除状态 schema 的 description，保留 enum 和人工标签，仍能导入，B 的标签与映射逐项一致。",
+      "移除 enum 且未给 status_options 时，导入返回 422，未决路径为 #/mapping/status_options。",
+      "仅在映射新增显式状态选项后重试，成功生成并选择 B；下拉值和标签以人工选项为准，原契约不被改写。"
+    ]
+  },
+  {
+    "id": "long-name",
+    "requirement": "用长文件名检查 B 分栏的响应式布局，保留可点击的详情和关闭操作。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "generator/samples.py", "runner/browser_check.cjs"],
+    "checks": [
+      "向固定样例注入长名称，在 390 CSS 像素下页面 scrollWidth 不大于视口宽度，筛选和详情按钮仍可操作。",
+      "B 在 1023 CSS 像素时显示抽屉，在 1024 CSS 像素时显示分栏；抽屉可按 Esc 关闭并返回触发项焦点。"
+    ]
+  },
+  {
+    "id": "empty-list",
+    "requirement": "给文档页添加无匹配结果的提示；用户清除筛选后能看到列表。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "generator/samples.py", "runner/browser_check.cjs"],
+    "checks": [
+      "仅让未命中的名称筛选返回 HTTP 200、零条记录和总数 0；页面显示空态而非请求错误。",
+      "清除名称筛选后重新发出查询，显示原有列表而不是继续停留在空态。"
+    ]
+  },
+  {
+    "id": "edit-preserving-query",
+    "requirement": "在当前 B 版强调解析失败的原因，不改变用户正在查看的筛选和记录。",
+    "inputs": ["examples/documents/documents.openapi.json", "examples/documents/page-mapping.json", "generator/samples.py", "tests/workbench_browser.cjs"],
+    "checks": [
+      "先筛选 FAILED，进入第 2 页并选中一条记录，再提交局部修改。",
+      "修改后失败原因的强调样式可见，状态筛选仍是 FAILED，页码仍为第 2 页，选中和详情 ID 均与修改前一致。"
+    ]
+  },
+  {
+    "id": "ticket-migration",
+    "requirement": "用合成工单契约及映射生成独立工单页，不沿用知识库文档文案。",
+    "inputs": ["examples/tickets/tickets.openapi.json", "examples/tickets/page-mapping.json", "examples/tickets/tickets.json", "runner/ticket_migration_check.cjs"],
+    "checks": [
+      "向 /api/tickets 发送 subject、state、pageIndex、pageSize，列表按 data.records 读取。",
+      "打开工单时详情请求使用选中行的 ticketKey，详情内容对应同一工单。",
+      "详情 404 时页面明确显示错误，恢复响应后重试成功；业务文案不含知识库文档页的固定文案。"
+    ]
+  }
+]

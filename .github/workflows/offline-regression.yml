@@ -1,0 +1,77 @@
+name: Offline regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-and-workbench:
+    name: Python and Workbench
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      PYTHONIOENCODING: utf-8
+      npm_config_audit: 'false'
+      npm_config_fund: 'false'
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontcraft/apps/workbench/package-lock.json
+
+      - name: Reject model credentials in the runner environment
+        shell: pwsh
+        run: |
+          if ($env:DEEPSEEK_API_KEY -or $env:DASHSCOPE_API_KEY) {
+            throw 'Model API keys must not be available to the offline CI job.'
+          }
+
+      - name: Test offline environment preflight
+        shell: pwsh
+        run: pwsh -NoProfile -File tests/Test-OfflineEnvironment.ps1
+
+      - name: Test repository hygiene rules
+        shell: pwsh
+        run: pwsh -NoProfile -File tests/Test-RepositoryHygiene.ps1
+
+      - name: Audit offline workflow policy
+        shell: pwsh
+        run: pwsh -NoProfile -File tests/Test-OfflineWorkflow.ps1
+
+      - name: Validate documentation links and entrypoints
+        shell: pwsh
+        run: pwsh -NoProfile -File tests/Test-Documentation.ps1
+
+      - name: Check current candidate decision and estimates
+        shell: pwsh
+        run: pwsh -NoProfile -File tests/Test-CandidateConsistency.ps1
+
+      - name: Run Python regression
+        shell: pwsh
+        working-directory: frontcraft
+        run: python -m unittest discover -s tests -q
+
+      - name: Install locked Workbench dependencies
+        shell: pwsh
+        run: npm.cmd --prefix frontcraft/apps/workbench ci --ignore-scripts --no-audit --no-fund
+
+      - name: Build Workbench
+        shell: pwsh
+        run: npm.cmd --prefix frontcraft/apps/workbench run build

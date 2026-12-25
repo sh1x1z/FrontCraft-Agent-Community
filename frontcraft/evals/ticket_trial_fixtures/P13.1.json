@@ -1,0 +1,20 @@
+{
+  "source": "local-synthetic",
+  "key": "P13.1",
+  "baseSha256": "164349587b539055908ee35294f3fdcc02749564ae144457550e2e8cbaddb802",
+  "requestSha256": "cfdb023007fbd0e55434ec047f1b1f532a17e8e5f25879056bd7f21a1b792c4a",
+  "reply": {
+    "status": "completed",
+    "usage": {
+      "input_tokens": 32,
+      "output_tokens": 15
+    },
+    "output": [
+      {
+        "type": "function_call",
+        "name": "decide_ticket_page_spec",
+        "arguments": "{\"decision\":\"generate\",\"question\":null,\"page\":{\"title\":\"冬季值守\",\"description\":null,\"reasonLabel\":null}}"
+      }
+    ]
+  }
+}

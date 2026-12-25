@@ -1,0 +1,59 @@
+{
+  "list_operation": "listTickets",
+  "detail_operation": "getTicket",
+  "records_path": [
+    "data",
+    "records"
+  ],
+  "total_path": [
+    "totalCount"
+  ],
+  "pagination": {
+    "page": "pageIndex",
+    "size": "pageSize"
+  },
+  "filters": [
+    {
+      "id": "subjectFilter",
+      "field": "name",
+      "parameter": "subject",
+      "control": "text"
+    },
+    {
+      "id": "stateFilter",
+      "field": "status",
+      "parameter": "state",
+      "control": "select"
+    }
+  ],
+  "status_labels": {
+    "OPEN": "待处理",
+    "CLOSED": "已关闭"
+  },
+  "fields": {
+    "id": "ticketKey",
+    "name": "subject",
+    "status": "state",
+    "updatedAt": "changedAt",
+    "errorMessage": "resolution"
+  },
+  "page": {
+    "id": "tickets",
+    "title": "工单管理",
+    "eyebrow": "客户支持",
+    "description": "按主题和状态筛选，查看工单处理记录。",
+    "singular": "工单",
+    "plural": "工单",
+    "nameLabel": "工单主题",
+    "updatedAtLabel": "更新时间",
+    "statusLabel": "处理状态",
+    "idLabel": "工单编号",
+    "reasonLabel": "处理记录",
+    "searchPlaceholder": "搜索工单主题…",
+    "detailEyebrow": "工单处理记录",
+    "searchAction": "查询工单",
+    "allStatuses": "全部状态",
+    "operationLabel": "操作",
+    "noReason": "暂无处理记录"
+  }
+}

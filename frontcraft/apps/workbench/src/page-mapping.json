@@ -1,0 +1,41 @@
+{
+  "list_operation": "listDocuments",
+  "detail_operation": "getDocument",
+  "records_path": [
+    "items"
+  ],
+  "total_path": [
+    "total"
+  ],
+  "pagination": {
+    "page": "page",
+    "size": "size"
+  },
+  "filters": [
+    {
+      "id": "nameFilter",
+      "field": "name",
+      "parameter": "name",
+      "control": "text"
+    },
+    {
+      "id": "statusFilter",
+      "field": "status",
+      "parameter": "status",
+      "control": "select"
+    }
+  ],
+  "status_labels": {
+    "PENDING": "等待",
+    "PROCESSING": "处理中",
+    "READY": "完成",
+    "FAILED": "失败"
+  },
+  "fields": {
+    "id": "id",
+    "name": "name",
+    "status": "status",
+    "updatedAt": "updatedAt",
+    "errorMessage": "errorMessage"
+  }
+}

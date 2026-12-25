@@ -1,0 +1,61 @@
+{
+  "list_operation": "listInspections",
+  "detail_operation": "getInspection",
+  "records_path": [
+    "result",
+    "items"
+  ],
+  "total_path": [
+    "result",
+    "total"
+  ],
+  "pagination": {
+    "page": "pageNumber",
+    "size": "pageSize"
+  },
+  "fields": {
+    "id": "inspectionNo",
+    "name": "assetName",
+    "status": "inspectionState",
+    "updatedAt": "lastCheckedAt",
+    "errorMessage": "finding"
+  },
+  "filters": [
+    {
+      "id": "assetSearch",
+      "field": "name",
+      "parameter": "q",
+      "control": "text"
+    },
+    {
+      "id": "stateFilter",
+      "field": "status",
+      "parameter": "state",
+      "control": "select"
+    }
+  ],
+  "status_labels": {
+    "SCHEDULED": "待巡检",
+    "NEEDS_REVIEW": "待复核",
+    "COMPLETED": "已完成"
+  },
+  "page": {
+    "id": "inspections",
+    "title": "设备巡检",
+    "eyebrow": "设施运维",
+    "description": "按设备和状态筛选，查看巡检记录。",
+    "singular": "巡检记录",
+    "plural": "巡检记录",
+    "nameLabel": "设备名称",
+    "updatedAtLabel": "最近更新",
+    "statusLabel": "巡检状态",
+    "idLabel": "巡检编号",
+    "reasonLabel": "巡检备注",
+    "searchPlaceholder": "搜索设备名称…",
+    "detailEyebrow": "巡检详情",
+    "searchAction": "查询巡检记录",
+    "allStatuses": "全部状态",
+    "operationLabel": "操作",
+    "noReason": "暂无巡检备注"
+  }
+}
