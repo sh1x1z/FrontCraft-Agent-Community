@@ -68,9 +68,21 @@ $staleClaims = foreach ($name in $publicDocs.Keys) {
 }
 if ($staleClaims) { throw "Stale candidate evidence: $($staleClaims -join '; ')" }
 
+$manifest = Get-Content (Join-Path $rootPath 'frontcraft/apps/workbench/package.json') -Raw | ConvertFrom-Json
+$lock = Get-Content (Join-Path $rootPath 'frontcraft/apps/workbench/package-lock.json') -Raw | ConvertFrom-Json -AsHashtable
+foreach ($version in @($manifest.version, $lock.version, $lock.packages[''].version)) {
+    if ($version -cne '1.0.0') { throw 'Workbench and lockfile must match Community v1.0.0' }
+}
 foreach ($name in $publicDocs.Keys) {
     $content = $publicDocs[$name]
-    foreach ($phrase in @('NO-GO', 'G319', '1 次固定合成', 'G376 首轮 DeepSeek：13/16 场景、19/22 回合，拒绝 2/5', 'R10 DeepSeek 复验：16/16 场景、22/22 回合，拒绝 5/5', '66/66', '--ticket-live',
+    if ($name -in 'README.md','CHANGELOG.md') {
+        if ($content -match 'NO-GO|尚未发布|未发布|未正式发布' -or !$content.Contains('Apache-2.0')) {
+            throw "Inconsistent Community release status: $name"
+        }
+    } elseif (!$content.Contains('NO-GO')) {
+        throw "Historical candidate decision missing: $name"
+    }
+    foreach ($phrase in @('v1.0.0', 'G319', '1 次固定合成', 'G376 首轮 DeepSeek：13/16 场景、19/22 回合，拒绝 2/5', 'R10 DeepSeek 复验：16/16 场景、22/22 回合，拒绝 5/5', '66/66', '--ticket-live',
             'DeepSeek G374', '百炼 R14', '确认版 ZIP', '百炼未参加公开语义评测')) {
         if (!$content.Contains($phrase, [StringComparison]::Ordinal)) {
             throw "Candidate evidence missing from ${name}: $phrase"
@@ -81,4 +93,4 @@ foreach ($name in $publicDocs.Keys) {
         throw 'Do not report historical offline counts as cumulative real usage.'
     }
 }
-Write-Output 'PASS candidate docs: NO-GO, G376 and R10 scores, G374 and R14 ZIP delivery, no Bailian semantic evaluation'
+Write-Output 'PASS Community v1.0.0 metadata, historical NO-GO decisions, model scores and ZIP evidence'

@@ -1,6 +1,6 @@
 # FrontCraft-Agent 公开快速开始
 
-本文面向第一次从 GitHub 拉取仓库的使用者。当前仓库是 **1.0 候选，NO-GO**：离线工作流可运行，但真实模型入口须独立配置和逐次审批，尚未正式发布。
+FrontCraft-Agent Community v1.0.0 默认在本机离线运行。真实模型入口须独立配置和逐次审批。
 
 ## 1. 环境要求
 
@@ -67,7 +67,7 @@ python -m apps.api --db "$env:LOCALAPPDATA\FrontCraft\demo.sqlite3" --port 8000 
 - [1.0 使用与维护指南](m5-1.0-guide.md)
 - [开发者与贡献者指南](m5-contributor-guide.md)
 - [统一离线交付与排障](m4-local-offline-delivery.md)
-- [1.0 候选 Go/No-Go](m5-1.0-release-candidate.md)
+- [历史候选评测记录](m5-1.0-release-candidate.md)
 
 ## 工单常见问题
 

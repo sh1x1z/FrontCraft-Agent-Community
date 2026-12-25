@@ -1,6 +1,6 @@
 # Security policy
 
-FrontCraft-Agent 当前是本地原型和 1.0 候选，**不应直接暴露到公网或用于生产环境**。工作台默认没有身份认证，部分验收入口使用固定合成数据。
+FrontCraft-Agent Community v1.0.0 面向本机单用户，**不应直接暴露到公网或用于生产环境**。工作台默认没有身份认证，部分验收入口使用固定合成数据。
 
 ## 当前支持范围
 
@@ -23,6 +23,6 @@ FrontCraft-Agent 当前是本地原型和 1.0 候选，**不应直接暴露到�
 
 ## 当前已知限制
 
-项目的 1.0 候选仍为 NO-GO。供应商单次强制费用上限未证实。来源项目已完成 DeepSeek 受限语义复验，百炼仅验证固定标题单例。详见[候选验收说明](frontcraft/docs/m5-1.0-release-candidate.md)。离线测试不发送模型请求。
+供应商单次强制费用上限未证实。来源项目已完成 DeepSeek 受限语义复验，百炼仅验证固定标题单例。详见[历史验收说明](frontcraft/docs/m5-1.0-release-candidate.md)。离线测试不发送模型请求。
 
 仓库根目录的 `./Test-RepositoryHygiene.ps1` 检查 Git 跟踪路径及其工作区文件，包括本地数据库、日志、ZIP、个人试用报告、示例配置中的非空供应商密钥和部分明文赋值模式。它不扫描全部历史，也不能替代提交前人工审阅。使用 `git diff --cached --name-only` 核对范围，不要上传原始证据。

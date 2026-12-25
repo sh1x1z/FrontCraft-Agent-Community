@@ -2,11 +2,11 @@
 
 从 OpenAPI 契约和字段映射生成 Vue 列表分栏页，在本机预览、修改并保存版本。交付前可用 Docker 构建工程、用 Chrome 检查页面，再导出确认版源码 ZIP。
 
-**1.0 候选，尚未发布（NO-GO）** · [Apache-2.0](LICENSE) · [快速开始](frontcraft/docs/m5-public-quickstart.md) · [操作演示](frontcraft/docs/m5-public-demo.md)
+**v1.0.0** · [Apache-2.0](LICENSE) · [快速开始](frontcraft/docs/m5-public-quickstart.md) · [操作演示](frontcraft/docs/m5-public-demo.md)
 
 ## 快速开始
 
-使用 Windows、PowerShell 7、Python 3.14、Node.js 24 和 npm。在仓库根目录执行：
+使用 Windows、PowerShell 7、Python 3.14、Node.js 24 和 npm。下载并解压发行版源码 ZIP，或克隆仓库，在包含本文件的目录执行：
 
 ```powershell
 Set-Location frontcraft
@@ -33,7 +33,7 @@ python -m apps.api --db "$env:LOCALAPPDATA\FrontCraft\community-demo.sqlite3" --
 
 ## 验证记录
 
-下列编号指来源项目的历史实验，不是本仓库提交或本次安装的成绩。
+下列编号指来源项目的历史实验，不是本仓库提交或本次安装的成绩。离线保留题中，本地规则通过 16/16，模拟 Responses 通过 15/16；模拟结果不代表供应商能力。
 
 | 路径 | 结果 |
 | --- | --- |

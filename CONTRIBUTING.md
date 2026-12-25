@@ -1,6 +1,6 @@
 # Contributing to FrontCraft-Agent
 
-感谢参与。项目当前是 1.0 `NO-GO` 候选，离线工作流可以复跑，但真实模型调用、上下文外发和正式发布仍未开放。
+FrontCraft-Agent Community v1.0.0 的开发和回归默认离线。发布源码不授权真实模型调用或新增上下文外发。
 
 开始前请阅读：
 

@@ -42,5 +42,5 @@ FrontCraft-Agent 当前是本地离线原型，不是可直接暴露到公网的
 
 - 离线规则、模拟 Responses、浏览器和 ZIP 验收只证明固定流程可复跑；
 - 离线通过不等于真实模型生成通过；
-- 本批离线验收没有真实调用。G319 有 1 次固定合成试跑，真实模型评测：`not_run`，正式 Release 未执行；
-- 当前 1.0 候选保持 NO-GO，详见[候选 Go/No-Go](m5-1.0-release-candidate.md)。
+- 离线验收不调用真实模型。来源项目已完成 DeepSeek 受限语义复验，百炼仅验证单例；
+- [历史候选记录](m5-1.0-release-candidate.md)不授权新的付费调用。
